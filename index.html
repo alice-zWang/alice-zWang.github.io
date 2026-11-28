@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice Wang</title>
+<style>
+/* VOICE an academic homepage, quiet and exact, at night
+   IDEA a printed math paper's title page, set in Palatino on dark stock
+   PICTURE equipotential contour lines of a Julia set, drawn faintly behind the name; a live fractal figure panel at the end
+   COLOUR near-black page, charcoal paper column, warm off-white ink, one soft blue for links, headings and lines
+   TYPE Palatino stack throughout
+   LAYOUT laptop: one 880px column, name and details left, fractal plate right; phone: stacked, plate under the details */
+:root{color-scheme:dark;--page:#08080c;--paper:#111117;--ink:#e9e6de;--soft:#a5a29b;--faint:#6f6d69;--rule:#2a2a33;--accent:#a9b1ff;--head:#c4c9ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:16.5px/1.65 "Palatino Linotype",Palatino,"Book Antiqua","TeX Gyre Pagella","URW Palladio L",Georgia,serif;overflow-x:clip}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+nav{position:sticky;top:0;z-index:10;background:rgba(17,17,23,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .in{max-width:880px;margin:0 auto;padding:10px max(44px,16px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px}
+nav .in>a{color:var(--soft);font-size:15.5px}
+nav ul{display:flex;flex-wrap:wrap;gap:0 18px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--soft);font-size:14.5px;display:inline-block;padding:6px 0}
+nav ul a.on{color:var(--ink)}
+.paper{max-width:880px;margin:0 auto;background:var(--paper);border-inline:1px solid var(--rule);padding:44px max(44px,16px) 40px;min-height:100vh}
+header.top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:28px;align-items:start}
+.info{position:relative;padding:4px 0 8px}
+#wm{position:absolute;left:-44px;top:-30px;width:calc(100% + 120px);height:calc(100% + 60px);pointer-events:none;-webkit-mask-image:radial-gradient(60% 70% at 58% 50%,#000 30%,transparent 78%);mask-image:radial-gradient(60% 70% at 58% 50%,#000 30%,transparent 78%)}
+.info>*{position:relative}
+h1{font-weight:400;font-size:clamp(32px,5vw,39px);line-height:1.1;margin:0 0 16px;letter-spacing:-.005em}
+.line{margin:0}
+.sub{margin:0 0 6px 6px;font-size:13.5px;color:var(--soft)}
+.sub i{font-style:italic}
+.email{margin:14px 0 6px}
+.prof{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:700;font-size:14.5px}
+.plate{margin:0}
+.plate canvas{display:block;width:190px;height:220px;border-radius:4px;background:#05050b;box-shadow:0 6px 24px rgba(0,0,0,.5);border:1px solid var(--rule)}
+.plate figcaption{font-size:12.5px;color:var(--faint);margin-top:6px;text-align:center;font-variant-numeric:tabular-nums}
+.bio{margin-top:26px;max-width:600px}
+.bio p{margin:0 0 12px}
+.bio .free{color:var(--soft)}
+section{margin-top:40px}
+h2{font-weight:400;font-size:24px;color:var(--head);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+ul.pubs{list-style:none;margin:0;padding:0}
+ul.pubs>li{position:relative;padding-left:18px;margin-bottom:18px}
+ul.pubs>li::before{content:"";position:absolute;left:2px;top:.62em;border-left:6px solid var(--faint);border-block:4px solid transparent}
+.t{font-style:italic}
+.meta{font-size:14px;color:var(--soft);margin-top:2px}
+.meta a{color:var(--accent)}
+.meta i{font-style:italic}
+.desc{font-size:15px;color:#cdcac2;margin-top:3px;max-width:620px}
+.tbl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 22px;margin:0}
+.tbl dt{color:var(--soft);white-space:nowrap}
+.tbl dd{margin:0}
+.cert{font-size:14px;white-space:nowrap}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:14px;width:min(980px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+dialog img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:15px;color:var(--soft)}
+.fig-intro{margin:0 0 14px;color:#cdcac2}
+.stage{position:relative;height:clamp(320px,52vw,480px);border:1px solid var(--rule);border-radius:6px;background:#06060d;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.stats{position:absolute;left:14px;top:12px;font-size:14px;line-height:1.5;color:var(--ink);pointer-events:none;text-shadow:0 0 6px #000,0 0 2px #000;font-variant-numeric:tabular-nums}
+.stats b{font-weight:400;color:#fff}
+.tabs{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:6px;background:rgba(17,17,23,.9);border:1px solid var(--rule)}
+.tabs button{font:inherit;font-size:13.5px;line-height:1.2;text-align:left;color:var(--soft);background:none;border:0;border-radius:4px;padding:6px 10px;cursor:pointer;min-height:40px}
+.tabs button small{display:block;font-size:11.5px;color:var(--faint)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#111}
+.tabs button[aria-pressed=true] small{color:#555}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--soft);pointer-events:none;text-shadow:0 0 6px #000}
+.legend{position:absolute;right:14px;bottom:12px;font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:8px;pointer-events:none}
+.legend span{display:block;width:90px;height:5px;border-radius:2px;background:linear-gradient(90deg,#121654,#3a46d6,#828eff,#cdd2ff,#fff)}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:15px}
+.chips .lab{color:var(--faint)}
+.chips button{font:inherit;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;min-height:40px}
+.chips button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid #3a3a46;border-radius:4px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--accent)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--faint);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:640px){header.top{grid-template-columns:minmax(0,1fr)}.plate{display:flex;gap:14px;align-items:end}.plate canvas{width:140px;height:160px}.plate figcaption{text-align:left}.paper{border:0;padding-top:28px}.tbl{grid-template-columns:minmax(0,1fr);gap:0}.tbl dd{margin-bottom:10px}.tabs{left:10px;right:10px;top:auto;bottom:10px}.tabs button{flex:1}.hint{top:auto;bottom:auto;display:none}.legend{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a href="#top">Zhaohan (Alice) Wang</a>
+  <ul>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#math">Competitions</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#figures">Figures</a></li>
+  </ul>
+</div></nav>
+
+<div class="paper" id="top">
+  <header class="top">
+    <div class="info">
+      <canvas id="wm" aria-hidden="true"></canvas>
+      <h1>Zhaohan (Alice) Wang</h1>
+      <p class="line">High school student at Cambridge Rindge and Latin School</p>
+      <p class="sub">Class of 2029 · Cambridge, Massachusetts</p>
+      <p class="line">Fractals, real analysis and AI safety</p>
+      <p class="email">Email: <a href="mailto:alice.wang.hii@gmail.com">alice.wang.hii@gmail.com</a></p>
+      <div class="prof">
+        <a href="https://github.com/alice-zWang">GitHub</a>
+        <a href="https://github.com/alice-zWang/cambridge-rent-sources">Rent data</a>
+        <a href="#figures">Fractal figures</a>
+      </div>
+    </div>
+    <figure class="plate">
+      <canvas id="mini" aria-label="A small Julia set"></canvas>
+      <figcaption>Julia set, c = −0.123 + 0.745i</figcaption>
+    </figure>
+  </header>
+
+  <div class="bio">
+    <p>I'm a high school student who moved to Cambridge from California. I like math that ends in certainty after a long think, and I spend most of my time on it: I'm taking Math 101 (sets, groups and real analysis) at a local college this fall, preparing for AIME, and working on my proof writing. My independent research runs from housing data to language-model safety to fractals.</p>
+    <p class="free">In my free time I make fractal art in Desmos, build and fix things, and walk around Cambridge.</p>
+  </div>
+
+  <section id="research" class="rv">
+    <h2>Research</h2>
+    <ul class="pubs">
+      <li><span class="t">Cambridge rent sources: comparing rent data for people moving to Cambridge</span>, independent project (2026)
+        <div class="meta"><a href="https://github.com/alice-zWang/cambridge-rent-sources">[code]</a> · <i>October to November 2026</i></div>
+        <div class="desc">Compares rent figures across sources, mainly the Cambridge Open Data Portal, so students and workers get a clearer, more reliable picture of rents.</div></li>
+      <li><span class="t">Emotional manipulation as a jailbreak for large language models</span>, independent project (2026)
+        <div class="meta"><i>October 2026 to present</i></div>
+        <div class="desc">How sympathy appeals and emotional pressure push models past their rules, and whether lightweight system-prompt defenses stop it, measured with an LLM-as-judge red-team and blue-team framework.</div></li>
+      <li><span class="t">Fractals</span>, independent project (2026)
+        <div class="meta"><a href="#figures">[figure]</a> · <i>October 2026 to present</i></div>
+        <div class="desc">A research project growing out of the fractal art I make in Desmos.</div></li>
+      <li><span class="t">Finding a marked edge on a square grid by counting closed walks</span>, open question (2026)
+        <div class="meta"><i>October 2026 · conjectured formula from small-grid computations, unproved</i></div>
+        <div class="desc">Inspired by a research paper on how sign flips around points affect eigenvalues: on a square grid with one marked edge, how many counts of closed walks crossing it an odd number of times are needed to locate the edge?</div></li>
+    </ul>
+  </section>
+
+  <section id="projects" class="rv">
+    <h2>Other cool artifacts</h2>
+    <ul class="pubs">
+      <li><span class="t">Neural network from scratch</span>, Python and NumPy (2026)
+        <div class="desc">Set up and trained a small neural network before my machine learning class, then derived backpropagation by hand.</div></li>
+      <li><span class="t">3D printer rebuild</span>, hardware
+        <div class="desc">A used printer arrived broken. I replaced the cooling fan and taught myself to solder to redo the bad wiring.</div></li>
+    </ul>
+  </section>
+
+  <section id="math" class="rv">
+    <h2>Competitions</h2>
+    <dl class="tbl">
+      <dt>HMMT November 2026</dt><dd>Team Round 6th place, Guts Round 8th place</dd>
+      <dt>AMC 12B 2026</dt><dd>AIME qualifier</dd>
+      <dt>AMC 10A 2026</dt><dd>AIME qualifier</dd>
+      <dt>AMC 10A 2025</dt><dd>Citadel and Citadel Securities Certificate of Excellence <a class="cert" href="certs/citadel-amc10a-2026.jpg" data-cap="Citadel and Citadel Securities Certificate of Excellence, AMC 10 A">[certificate]</a>; Honor Roll of Distinction (top 1%); AIME qualifier</dd>
+      <dt>AMC 8 2025</dt><dd>Maryam Mirzakhani Certificate of Excellence <a class="cert" href="certs/mirzakhani-amc8-2025.jpg" data-cap="Maryam Mirzakhani Certificate of Excellence, AMC 8, 2025">[certificate]</a>; Honor Roll of Distinction (top 1%)</dd>
+    </dl>
+  </section>
+
+  <section id="activities" class="rv">
+    <h2>Activities and skills</h2>
+    <ul class="pubs">
+      <li>Volunteer, MIT Science Carnival with FunguyLab
+        <div class="desc">Studied the lab's research paper and explained its technologies to visitors of all ages.</div></li>
+      <li>Skills: Python (NumPy, beginner), Java, HTML, JavaScript, LaTeX, Desmos</li>
+    </ul>
+  </section>
+
+  <section id="figures" class="rv">
+    <h2>Figures</h2>
+    <p class="fig-intro">Live fractals, computed in your browser. Choose one in the corner of the figure.</p>
+    <div class="stage" id="stage">
+      <canvas id="fig" aria-label="Interactive fractal figure"></canvas>
+      <div class="stats" id="stats"></div>
+      <div class="tabs" role="group" aria-label="Choose a fractal">
+        <button data-m="julia" aria-pressed="true">Julia set<small>z² + c</small></button>
+        <button data-m="mandel" aria-pressed="false">Mandelbrot set<small>picks c</small></button>
+        <button data-m="koch" aria-pressed="false">Koch snowflake<small>dimension 1.26</small></button>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div class="legend" id="legend">escapes fast <span></span> slow</div>
+    </div>
+    <div class="ctrls">
+      <div class="chips" id="chips"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="out">Zoom out</button><button class="btn" id="reset">Restart</button></div>
+    </div>
+  </section>
+
+  <dialog id="certbox" aria-label="Certificate">
+    <div class="bar"><span id="certcap"></span><button class="btn" id="certclose">Close</button></div>
+    <img id="certimg" alt="">
+  </dialog>
+
+  <footer>
+    <span>Zhaohan (Alice) Wang · Cambridge Rindge and Latin School</span>
+    <span>Last updated November 2026</span>
+  </footer>
+</div>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=[[6,6,13],[18,22,84],[58,70,214],[130,142,255],[205,210,255],[255,255,255]];
+const pal=t=>{t=Math.max(0,Math.min(.999,t))*(P.length-1);const i=Math.floor(t),f=t-i,a=P[i],b=P[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
+const mu=(zr,zi,cr,ci,max)=>{let n=0,r2=0;while(n<max&&(r2=zr*zr+zi*zi)<1e4){const t=zr*zr-zi*zi+cr;zi=2*zr*zi+ci;zr=t;n++}return n>=max?-1:n+1-Math.log2(Math.log(r2)/2)};
+const fit=(cv,k)=>{const d=Math.min(devicePixelRatio||1,2)*k;cv.width=Math.max(1,Math.round(cv.clientWidth*d));cv.height=Math.max(1,Math.round(cv.clientHeight*d));return[cv.width,cv.height]};
+
+/* watermark: equipotential contours of a Julia set */
+const wm=document.getElementById('wm');
+function drawWm(){
+  const [W,H]=fit(wm,.75),ctx=wm.getContext('2d'),cr=-0.123,ci=0.745,s=2.5/H,ox=W*0.62,oy=H*0.5,g=new Float32Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)g[y*W+x]=mu((x-ox)*s,(y-oy)*s,cr,ci,90);
+  const img=ctx.createImageData(W,H),d=img.data,lw=Math.max(.7,W/1400);
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    const i=y*W+x,v=g[i];if(v<0)continue;
+    const a1=g[i+1],a0=g[i-1],b1=g[i+W],b0=g[i-W];if(a1<0||a0<0||b1<0||b0<0)continue;
+    const f=v*0.85,gr=Math.hypot(a1-a0,b1-b0)*0.425,dist=Math.abs(f-Math.round(f))/Math.max(gr,1e-4);
+    let a=Math.max(0,Math.min(1,lw+.5-dist))*Math.max(0,Math.min(1,1.6-gr*2.2));
+    if(a<=0)continue;const k=i*4;d[k]=169;d[k+1]=177;d[k+2]=255;d[k+3]=a*115;
+  }
+  ctx.putImageData(img,0,0);
+}
+
+/* small plate */
+const mini=document.getElementById('mini');
+function drawMini(){
+  const [W,H]=fit(mini,1),ctx=mini.getContext('2d'),img=ctx.createImageData(W,H),d=img.data,s=3.1/W,L=Math.log1p(160);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const m=mu((x-W/2)*s,(y-H/2)*s,-0.123,0.745,160),k=(y*W+x)*4,c=m<0?[14,16,48]:pal(Math.pow(Math.log1p(m)/L,1.6)*1.25);d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}
+  ctx.putImageData(img,0,0);
+}
+
+/* figure panel */
+const fig=document.getElementById('fig'),fctx=fig.getContext('2d'),stats=document.getElementById('stats'),hint=document.getElementById('hint'),legend=document.getElementById('legend'),chips=document.getElementById('chips');
+const presets=[['Dendrite',[0,1]],['Douady rabbit',[-0.123,0.745]],['San Marco',[-0.75,0]],['Siegel disk',[-0.391,-0.587]],['Spirals',[-0.7269,0.1889]]];
+const st={m:'julia',c:[-0.7269,0.1889],view:null,depth:4,job:0};
+const home=()=>st.m==='mandel'?{x:-0.6,y:0,span:3.0}:{x:0,y:0,span:2.9};
+const fmt=v=>(v<0?'−':'')+Math.abs(v).toFixed(3);
+const cstr=c=>`${fmt(c[0])} ${c[1]<0?'−':'+'} ${Math.abs(c[1]).toFixed(3)}i`;
+function chipsFor(){
+  if(st.m==='julia')chips.innerHTML='<span class="lab">c</span>'+presets.map((p,i)=>`<button data-p="${i}" aria-pressed="${p[1][0]===st.c[0]&&p[1][1]===st.c[1]}">${p[0]}</button>`).join('');
+  else if(st.m==='koch')chips.innerHTML='<span class="lab">Depth</span>'+[0,1,2,3,4,5,6].map(n=>`<button data-d="${n}" aria-pressed="${n===st.depth}">${n}</button>`).join('');
+  else chips.innerHTML='<span class="lab">Click a point in the set to see its Julia set</span>';
+  document.getElementById('out').style.display=st.m==='koch'?'none':'';
+}
+function render(){
+  const id=++st.job;
+  if(st.m==='koch')return drawKoch();
+  const [W,H]=fit(fig,.75),v=st.view,s=v.span/Math.min(W,H),img=fctx.createImageData(W,H),d=img.data;
+  const max=Math.round(160+60*Math.log2(2.9/v.span+1)),L=Math.log1p(max),jul=st.m==='julia';
+  let y=0;
+  const step=()=>{if(id!==st.job)return;const end=Math.min(H,y+36);
+    for(;y<end;y++)for(let x=0;x<W;x++){const px=v.x+(x-W/2)*s,py=v.y+(y-H/2)*s;const m=jul?mu(px,py,st.c[0],st.c[1],max):mu(0,0,px,py,max);const k=(y*W+x)*4,c=m<0?[14,16,48]:pal(Math.pow(Math.log1p(m)/L,1.6)*1.25);d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}
+    fctx.putImageData(img,0,0);if(y<H)requestAnimationFrame(step)};
+  step();
+  const zoom=(home().span/v.span);
+  stats.innerHTML=jul?`c = <b>${cstr(st.c)}</b><br>zoom = <b>${zoom<10?zoom.toFixed(1):Math.round(zoom)}×</b><br>iterations = <b>${max}</b>`:`centre = <b>${cstr([v.x,v.y])}</b><br>zoom = <b>${zoom<10?zoom.toFixed(1):Math.round(zoom)}×</b><br>iterations = <b>${max}</b>`;
+  hint.textContent=jul?'Click to zoom in':'Click to pick c';legend.style.display='';
+}
+function drawKoch(){
+  const [W,H]=fit(fig,1),ctx=fctx,n=st.depth;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#06060d';ctx.fillRect(0,0,W,H);
+  const R=Math.min(W,H*1.08)*0.36,cx=W/2,cy=H*0.54;let pts=[0,1,2].map(i=>{const a=-Math.PI/2+i*2*Math.PI/3;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+  for(let k=0;k<n;k++){const q=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],dx=(b[0]-a[0])/3,dy=(b[1]-a[1])/3,p1=[a[0]+dx,a[1]+dy],p2=[a[0]+2*dx,a[1]+2*dy],pk=[p1[0]+dx*.5+dy*Math.sqrt(3)/2,p1[1]+dy*.5-dx*Math.sqrt(3)/2];q.push(a,p1,pk,p2)}pts=q}
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+  const gr=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.2);gr.addColorStop(0,'rgba(58,70,214,.35)');gr.addColorStop(1,'rgba(18,22,84,.15)');ctx.fillStyle=gr;ctx.fill();
+  ctx.lineWidth=Math.max(1,W/700);ctx.strokeStyle='#cdd2ff';ctx.lineJoin='round';ctx.stroke();
+  const seg=3*4**n,per=(4/3)**n;
+  stats.innerHTML=`depth = <b>${n}</b><br>segments = <b>${seg.toLocaleString()}</b><br>perimeter = <b>${per.toFixed(3)}×</b> the triangle's<br>dimension = <b>log 4 / log 3 ≈ 1.2619</b>`;
+  hint.textContent='Each step replaces every segment with four, each one third as long';legend.style.display='none';
+}
+function setMode(m){st.m=m;st.view=home();document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));chipsFor();render()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){st.c=presets[+b.dataset.p][1].slice();st.view=home()}else if(b.dataset.d){st.depth=+b.dataset.d}chipsFor();render()});
+fig.addEventListener('click',e=>{if(st.m==='koch')return;const r=fig.getBoundingClientRect(),v=st.view,s=v.span/Math.min(r.width,r.height),px=v.x+(e.clientX-r.left-r.width/2)*s,py=v.y+(e.clientY-r.top-r.height/2)*s;
+  if(st.m==='mandel'){st.c=[+px.toFixed(4),+py.toFixed(4)];setMode('julia');return}
+  if(v.span<1e-11)return;st.view={x:px,y:py,span:v.span/2.5};render()});
+document.getElementById('out').addEventListener('click',()=>{if(st.m==='koch')return;st.view={...st.view,span:Math.min(home().span,st.view.span*2.5)};render()});
+document.getElementById('reset').addEventListener('click',()=>{if(st.m==='julia')st.c=[-0.7269,0.1889];if(st.m==='koch')st.depth=4;st.view=home();chipsFor();render()});
+
+/* certificates */
+const box=document.getElementById('certbox'),cimg=document.getElementById('certimg'),ccap=document.getElementById('certcap');
+document.querySelectorAll('a.cert').forEach(a=>a.addEventListener('click',e=>{if(!box.showModal)return;e.preventDefault();cimg.src=a.getAttribute('href');cimg.alt=a.dataset.cap;ccap.textContent=a.dataset.cap;box.showModal()}));
+document.getElementById('certclose').addEventListener('click',()=>box.close());
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+
+/* reveal + nav */
+const els=[...document.querySelectorAll('.rv')];
+if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.08});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+const links=[...document.querySelectorAll('nav ul a')];
+if('IntersectionObserver' in window){const navIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section[id]').forEach(x=>navIo.observe(x))}
+
+st.view=home();chipsFor();
+let tm;const ro=new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{drawWm();render()},150)});ro.observe(document.getElementById('stage'));ro.observe(wm.parentElement);
+drawMini();
+}
+</script>
+</body>
+</html>
